@@ -46,7 +46,8 @@ module "consumer" {
   application_log_level = try(module.env.config.consumer_log_level, "ERROR")
 
   environment_variables = {
-    SIMULATE_BUG = tostring(try(module.env.config.consumer_simulate_bug, false))
+    SIMULATE_BUG           = tostring(try(module.env.config.consumer_simulate_bug, false))
+    SIMULATE_DELAY_SECONDS = tostring(try(module.env.config.consumer_delay_seconds, 0))
   }
 
   event_source_mapping = {

@@ -1,0 +1,21 @@
+{
+  "duration_threshold_ms": 7000,
+  "duration_evaluation_periods": 3,
+  "duration_datapoints_to_alarm": 3,
+  "errors_threshold": 0,
+  "errors_evaluation_periods": 5,
+  "errors_datapoints_to_alarm": 3,
+  "age_threshold_seconds": 60,
+  "age_evaluation_periods": 3,
+  "age_datapoints_to_alarm": 3,
+  "dlq_threshold": 0,
+  "dlq_evaluation_periods": 1,
+  "dlq_datapoints_to_alarm": 1,
+  "warm_up_minutes": 30,
+  "warm_up_wait_full_period": false,
+  "create_notification_hub": true,
+  "notify_email": "<correo que recibe los avisos>",
+  "mobile_device_arns": [],
+  "extra_alarm_names": [],
+  "slack_channel": null
+}

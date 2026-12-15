@@ -1,7 +1,7 @@
 output "name" {
-  value = var.name
+  value = aws_cloudwatch_metric_alarm.this.alarm_name
 }
 
 output "arn" {
-  value = module.alarm.cloudwatch_metric_alarm_arn
+  value = aws_cloudwatch_metric_alarm.this.arn
 }
