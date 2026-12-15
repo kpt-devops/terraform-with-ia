@@ -29,6 +29,12 @@ variable "statistic" {
   default     = "Maximum"
 }
 
+variable "extended_statistic" {
+  description = "Percentil (por ejemplo, p90). Si se define, reemplaza a statistic."
+  type        = string
+  default     = null
+}
+
 variable "period" {
   description = "Periodo de evaluación en segundos."
   type        = number
@@ -39,6 +45,12 @@ variable "evaluation_periods" {
   description = "Periodos consecutivos que deben cumplir la condición."
   type        = number
   default     = 1
+}
+
+variable "datapoints_to_alarm" {
+  description = "Cuántos de los evaluation_periods deben superar el umbral (M de N). Null = todos."
+  type        = number
+  default     = null
 }
 
 variable "comparison_operator" {
@@ -56,6 +68,24 @@ variable "treat_missing_data" {
   description = "Cómo tratar los datos faltantes: notBreaching, breaching, ignore o missing."
   type        = string
   default     = "notBreaching"
+}
+
+variable "warm_up" {
+  description = <<-EOT
+    Warm-up tras crear la alarma (null = sin warm-up). minutes: 1 a 2880.
+    wait_full_period = false: termina antes, en cuanto la ventana de evaluación tiene datos.
+    wait_full_period = true: espera siempre los minutos completos (útil si el arranque genera picos).
+  EOT
+  type = object({
+    minutes          = number
+    wait_full_period = optional(bool, false)
+  })
+  default = null
+
+  validation {
+    condition     = var.warm_up == null || (try(var.warm_up.minutes, 0) >= 1 && try(var.warm_up.minutes, 0) <= 2880)
+    error_message = "warm_up.minutes debe estar entre 1 y 2880."
+  }
 }
 
 variable "alarm_actions" {

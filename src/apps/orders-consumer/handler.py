@@ -7,16 +7,20 @@ Cada error se registra con el messageId. SQS conserva ese id al mover el mensaje
 que después se puede cruzar cada mensaje de la DLQ con su error en Logs Insights.
 
 SIMULATE_BUG=true hace fallar todos los pedidos: sirve para llenar la DLQ en la demo.
+SIMULATE_DELAY_SECONDS simula un proveedor de pagos lento: cada invocación espera esos segundos.
+Por debajo del timeout sube Duration; por encima, la invocación termina en timeout y sube Errors.
 """
 
 import json
 import logging
 import os
+import time
 
 # Con log_format = JSON, el nivel lo define la configuración de logs de Lambda (no se fija aquí).
 logger = logging.getLogger()
 
 SIMULATE_BUG = os.environ.get("SIMULATE_BUG", "false").lower() == "true"
+SIMULATE_DELAY_SECONDS = float(os.environ.get("SIMULATE_DELAY_SECONDS", "0"))
 
 
 def process(order: dict) -> None:
@@ -29,6 +33,8 @@ def process(order: dict) -> None:
 
 
 def handler(event, context):
+    if SIMULATE_DELAY_SECONDS > 0:
+        time.sleep(SIMULATE_DELAY_SECONDS)  # proveedor de pagos lento (demo de alarmas)
     failures = []
     for record in event["Records"]:
         try:

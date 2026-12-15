@@ -22,3 +22,6 @@ scripts/env/*.env
 src/deployments/*/config.*.json
 !src/deployments/*/config.example.json
 *.tfvars
+
+# macOS
+.DS_Store

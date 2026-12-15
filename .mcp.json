@@ -21,6 +21,17 @@
         "us-east-1",
         "--read-only"
       ]
+    },
+    "cloudwatch": {
+      "command": "uvx",
+      "args": [
+        "awslabs.cloudwatch-mcp-server@0.3.2"
+      ],
+      "env": {
+        "AWS_PROFILE": "terraform-with-ia-agent",
+        "AWS_REGION": "us-east-1",
+        "FASTMCP_LOG_LEVEL": "ERROR"
+      }
     }
   }
 }

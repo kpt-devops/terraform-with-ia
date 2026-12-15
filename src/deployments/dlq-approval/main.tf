@@ -48,17 +48,10 @@ module "refs" {
   tags          = module.tagger.tags
 }
 
-# Aviso con el primer mensaje visible en la DLQ. Sin acciones: el cambio de estado llega a EventBridge.
-module "dlq_alarm" {
-  source = "../../modules/cloudwatch/metric-alarm"
-
-  name        = "${local.queue_name}-dlq-messages"
-  description = "Hay mensajes en la DLQ de ${local.queue_name}: la Lambda durable pide aprobación para reprocesarlos."
-  namespace   = "AWS/SQS"
-  metric_name = "ApproximateNumberOfMessagesVisible"
-  dimensions  = { QueueName = data.aws_sqs_queue.dlq.name }
-  threshold   = 0
-  tags        = module.tagger.tags
+# La alarma orders-<env>-dlq-messages vive en orders-alarms (una sola fuente de verdad).
+# Aquí solo se usa su nombre: el evento de cambio de estado llega a EventBridge.
+locals {
+  dlq_alarm_name = "${local.queue_name}-dlq-messages"
 }
 
 module "alarm_rule" {
@@ -69,8 +62,10 @@ module "alarm_rule" {
   event_pattern = {
     source        = ["aws.cloudwatch"]
     "detail-type" = ["CloudWatch Alarm State Change"]
-    resources     = [module.dlq_alarm.arn]
-    detail        = { state = { value = ["ALARM"] } }
+    detail = {
+      alarmName = [local.dlq_alarm_name]
+      state     = { value = ["ALARM"] }
+    }
   }
   lambda_arn = module.starter.function_arn
   tags       = module.tagger.tags

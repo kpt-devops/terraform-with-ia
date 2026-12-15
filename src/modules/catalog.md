@@ -35,7 +35,8 @@ Reglas:
 | Topic SNS | `sns/topic` | Wrapper de `terraform-aws-modules/sns/aws` `~> 7.2` | Solo los servicios listados pueden publicar |
 | Función Lambda | `lambda/function` | Wrapper de `terraform-aws-modules/lambda/aws` `~> 8.12` | X-Ray activo, retención de logs, código desde `src/apps/`; opcional: durable functions (con versión y alias), Function URL, event source mapping, logs JSON |
 | Tabla DynamoDB | `dynamodb/table` | Wrapper de `terraform-aws-modules/dynamodb-table/aws` `~> 5.5` | `PAY_PER_REQUEST`, PITR activo, cifrado SSE, TTL opcional |
-| Alarma de CloudWatch | `cloudwatch/metric-alarm` | Wrapper de `terraform-aws-modules/cloudwatch/aws//modules/metric-alarm` `~> 5.7` | Una métrica, acciones opcionales (el cambio de estado llega a EventBridge) |
+| Alarma de CloudWatch | `cloudwatch/metric-alarm` | Desde cero (`aws_cloudwatch_metric_alarm`, provider ≥ 6.64); el módulo del registry aún no soporta warm-up | Una métrica (estadística o percentil), M de N, warm-up opcional, acciones opcionales (el cambio de estado llega a EventBridge) |
+| Notificaciones de alarmas | `notifications/alarm-notifications` | Desde cero (`aws_notifications_*` + `aws_notificationscontacts_email_contact`) | AWS User Notifications: correo y app móvil, sin acciones en la alarma |
 | Regla de EventBridge a Lambda | `eventbridge/rule-to-lambda` | Desde cero (`aws_cloudwatch_event_rule` + target) | Bus default, política de reintentos explícita |
 | Monitor de anomalías de costo | `cost-explorer/anomaly-monitor` | Desde cero (`aws_ce_anomaly_monitor`) | Monitor dimensional por servicio |
 | Suscripción de anomalías | `cost-explorer/anomaly-subscription` | Desde cero (`aws_ce_anomaly_subscription`) | Alerta inmediata a SNS por umbral en USD |
@@ -66,7 +67,7 @@ Terraform Registry el 2026-11-10.
 | Topic SNS | `terraform-aws-modules/sns/aws` | `~> 7.2` | Solo vía `sns/topic`; KMS salvo que el publicador no lo soporte |
 | Clave KMS | `terraform-aws-modules/kms/aws` | `~> 4.2` | Rotación activa |
 | Parámetro SSM | `terraform-aws-modules/ssm-parameter/aws` | `~> 2.1` | `SecureString` para secretos |
-| Alarmas y log groups | `terraform-aws-modules/cloudwatch/aws` | `~> 5.7` | Alarmas vía `cloudwatch/metric-alarm`; retención explícita |
+| Log groups | `terraform-aws-modules/cloudwatch/aws` | `~> 6.0` | Retención explícita. Las alarmas usan `cloudwatch/metric-alarm` (recurso nativo) |
 
 ## Módulos a explorar
 
