@@ -86,7 +86,7 @@ module "consumer_errors" {
     "Impacto: el lote completo se reintenta y, tras 5 intentos, los pedidos pasan a la DLQ.",
     "Qué revisar: 1) Logs Insights en /aws/lambda/${local.consumer_name}: filter @message like /Task timed out/.",
     "2) CloudTrail: UpdateFunctionConfiguration reciente sobre la función.",
-    "3) Corregida la causa, reprocesar la DLQ (demo dlq-approval).",
+    "3) Corregida la causa, reprocesar la DLQ con el flujo dlq-approval.",
   ])
 
   tags = module.tagger.tags

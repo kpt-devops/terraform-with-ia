@@ -8,7 +8,7 @@ output "workflow_alias_arn" {
 }
 
 output "dlq_alarm_name" {
-  value = module.dlq_alarm.name
+  value = local.dlq_alarm_name
 }
 
 output "refs_table" {
